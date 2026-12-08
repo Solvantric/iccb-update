@@ -161,7 +161,7 @@ export function Footer({ locale }: FooterProps) {
 
       {/* Bottom strip */}
       <div className="bg-[var(--accent-deep)]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-5 text-xs text-white sm:flex-row sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 pb-24 pt-5 text-center text-xs text-white sm:flex-row sm:justify-between sm:px-6 sm:pb-5 sm:text-start">
           <p>
             © <CopyrightYear /> International Convention City Bashundhara. All Rights Reserved.
           </p>

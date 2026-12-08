@@ -52,7 +52,7 @@ function CertCard({ c, i }: { c: (typeof CERTIFICATIONS)[number]; i: number }) {
           my.set(0.5);
         }}
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="group relative h-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 text-center shadow-[0_24px_50px_-36px_rgba(0,0,0,0.45)] transition-shadow duration-500 hover:shadow-[0_34px_60px_-30px_rgba(0,0,0,0.45)]"
+        className="group relative h-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 text-center sm:p-6 shadow-[0_24px_50px_-36px_rgba(0,0,0,0.45)] transition-shadow duration-500 hover:shadow-[0_34px_60px_-30px_rgba(0,0,0,0.45)]"
       >
         {/* certificate frame */}
         <span aria-hidden className="pointer-events-none absolute inset-2 rounded-xl border border-dashed border-[var(--accent)]/20" />
@@ -64,7 +64,7 @@ function CertCard({ c, i }: { c: (typeof CERTIFICATIONS)[number]; i: number }) {
         </span>
 
         <motion.div
-          className="relative mx-auto mt-4 h-28 w-28"
+          className="relative mx-auto mt-4 h-20 w-20 sm:h-28 sm:w-28"
           initial={{ scale: 0.6, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: false }}
@@ -74,8 +74,8 @@ function CertCard({ c, i }: { c: (typeof CERTIFICATIONS)[number]; i: number }) {
           <Image src={c.logo} alt={`${c.issuer} logo`} fill sizes="112px" unoptimized className="object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.15)]" />
         </motion.div>
 
-        <h3 className="relative mt-5 text-[15.5px] font-semibold leading-snug text-[var(--ink)]">{c.title}</h3>
-        <p className="relative mt-1 text-[12.5px] leading-relaxed text-[var(--ink-muted)]">{c.issuer}</p>
+        <h3 className="relative mt-4 text-[13.5px] font-semibold leading-snug text-[var(--ink)] sm:mt-5 sm:text-[15.5px]">{c.title}</h3>
+        <p className="relative mt-1 text-[11.5px] leading-relaxed text-[var(--ink-muted)] sm:text-[12.5px]">{c.issuer}</p>
 
         <span className="relative mt-4 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-emerald-600">
           <SealCheck size={16} weight="fill" /> Licensed
@@ -115,7 +115,7 @@ export function CertificationsSection() {
           </motion.p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {CERTIFICATIONS.map((c, i) => (
             <CertCard key={c.title} c={c} i={i} />
           ))}

@@ -132,7 +132,7 @@ export default function BookingPage() {
       </section>
 
       {/* Mobile sticky CTA */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--bg)] border-t border-[var(--line)] px-4 py-3 flex items-center justify-between">
+      <div className="mobile-cta lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--bg)] border-t border-[var(--line)] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
         <p className="text-[13px] text-[var(--ink-muted)]">Ready to plan your event?</p>
         <button
           onClick={() => document.getElementById("booking-form-section")?.scrollIntoView({ behavior: "smooth" })}

@@ -64,7 +64,7 @@ export function HallSlideText({ hall, top, footer, as = "h1" }: { hall: Hall; to
         <motion.p variants={v} className="mt-2 font-serif text-[clamp(1.05rem,1.6vw,1.3rem)] italic text-[var(--accent)]">{d.tagline}</motion.p>
         <motion.p variants={v} className="mt-4 text-[14.5px] leading-relaxed text-white/85 max-md:hidden">{d.description}</motion.p>
 
-        <motion.div variants={v} className="mt-5 grid max-w-md grid-cols-4 overflow-hidden rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-sm">
+        <motion.div variants={v} className="mt-5 grid max-w-md grid-cols-4 overflow-hidden rounded-xl border border-white/15 bg-black/35 backdrop-blur-md md:bg-white/[0.06] md:backdrop-blur-sm">
           {[
             { l: "Sq ft", n: hall.area },
             { l: "Theatre", n: hall.capacity.theatre },
@@ -73,7 +73,7 @@ export function HallSlideText({ hall, top, footer, as = "h1" }: { hall: Hall; to
           ].map((c, k) => (
             <div key={c.l} className={`px-2 py-2.5 text-center ${k ? "border-s border-white/15" : ""}`}>
               <p className="font-display text-[18px] leading-none text-white md:text-[20px]">{c.n ? c.n.toLocaleString() : "—"}</p>
-              <p className="mt-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">{c.l}</p>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white/75 md:text-[9.5px] md:tracking-[0.14em] md:text-[var(--accent)]">{c.l}</p>
             </div>
           ))}
         </motion.div>

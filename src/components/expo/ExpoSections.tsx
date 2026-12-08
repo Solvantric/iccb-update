@@ -530,7 +530,29 @@ export function ExpoTimeline({ locale }: { locale: Locale }) {
   const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section ref={ref} className="relative bg-[var(--bg-soft)]" style={{ height: `calc(100vh + ${dist}px)` }}>
+    <>
+    {/* Phones: a plain swipe row — no pinned scroll-jacking */}
+    <section className="bg-[var(--bg-soft)] py-16 md:hidden">
+      <div className="px-4">
+        <SectionLabel>Year at a Glance</SectionLabel>
+        <h2 className="mt-4 font-display uppercase text-[2.2rem] leading-[1.02] text-[var(--ink)]">
+          The Expo <span className="text-[var(--accent)]">Calendar</span>
+        </h2>
+        <Ornament align="start" className="mt-5" />
+        <p className="mt-5 text-[15px] leading-relaxed text-[var(--ink-body)]">
+          Month by month, the trade shows filling Expo Village — and the open dates still waiting for your event.
+        </p>
+        <p className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+          Swipe <ArrowRight size={14} className="animate-pulse text-[var(--accent)] rtl:-scale-x-100" />
+        </p>
+      </div>
+      <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&>*]:snap-center [&>*]:!h-[440px]">
+        {MONTHS.map((m, mi) => (
+          <MonthCard key={m.key} m={m} mi={mi} locale={locale} />
+        ))}
+      </div>
+    </section>
+    <section ref={ref} className="relative hidden bg-[var(--bg-soft)] md:block" style={{ height: `calc(100vh + ${dist}px)` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16">
         <motion.div ref={track} style={{ x }} className="flex w-max items-stretch gap-6 px-[clamp(1rem,6vw,6rem)]">
           {/* intro panel */}
@@ -559,5 +581,6 @@ export function ExpoTimeline({ locale }: { locale: Locale }) {
         </div>
       </div>
     </section>
+    </>
   );
 }

@@ -91,9 +91,9 @@ export function CapacityExplorer({ halls, locale }: { halls: Hall[]; locale: Loc
                     setEvent(t);
                     setLayout(l);
                   }}
-                  className={`inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-2 text-[12.5px] font-medium transition-all duration-300 ${on ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-[0_10px_20px_-12px_var(--accent)]" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"}`}
+                  className={`inline-flex h-full w-full items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-center text-[12px] font-medium leading-tight sm:whitespace-nowrap sm:text-[12.5px] transition-all duration-300 ${on ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-[0_10px_20px_-12px_var(--accent)]" : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"}`}
                 >
-                  <Ico size={16} weight={on ? "fill" : "regular"} />
+                  <Ico size={16} weight={on ? "fill" : "regular"} className="flex-shrink-0" />
                   {t}
                 </motion.button>
               );
@@ -188,9 +188,9 @@ export function CapacityExplorer({ halls, locale }: { halls: Hall[]; locale: Loc
                             initial={{ opacity: 0, scale: 0.6 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.6 }}
-                            className="absolute inset-y-1.5 end-2 inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--accent)] shadow"
+                            className="absolute inset-y-1.5 end-1.5 inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-2 text-[11px] sm:end-2 sm:px-2.5 font-bold uppercase tracking-[0.08em] text-[var(--accent)] shadow"
                           >
-                            <Star size={11} weight="fill" /> Best fit
+                            <Star size={11} weight="fill" /> <span className="hidden sm:inline">Best fit</span>
                           </motion.span>
                         )}
                       </AnimatePresence>

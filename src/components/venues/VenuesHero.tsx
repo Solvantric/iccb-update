@@ -49,9 +49,12 @@ export function VenuesHero({ halls, locale }: { halls: Hall[]; locale: Locale })
       {/* hall strip */}
       <div className="absolute inset-x-0 bottom-0">
         <div className="container-site pb-6">
-          <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.2em] text-white/60">Hover a hall to preview · auto-playing</p>
+          <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.2em] text-white/60">
+            <span className="md:hidden">Swipe · tap a hall to open it</span>
+            <span className="hidden md:inline">Hover a hall to preview · auto-playing</span>
+          </p>
           <motion.div
-            className="grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3"
+            className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1 pt-1.5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:gap-3 md:overflow-visible md:px-0 md:pt-0"
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.5 } } }}
@@ -63,7 +66,7 @@ export function VenuesHero({ halls, locale }: { halls: Hall[]; locale: Locale })
             {halls.map((h, k) => {
               const on = active === k;
               return (
-                <motion.div key={h.id} variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}>
+                <motion.div key={h.id} className="w-[46%] flex-shrink-0 snap-start sm:w-[31%] md:w-auto" variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}>
                   <Link
                     href={`/venues/${h.slug}`}
                     locale={locale}

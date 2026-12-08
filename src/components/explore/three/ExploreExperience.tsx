@@ -520,7 +520,7 @@ export default function ExploreExperience({ initialHall }: { initialHall?: strin
       </div>
 
       {/* bottom: quick places + hint */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 p-3 sm:p-5">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 p-3 pe-[76px] sm:p-5 md:pe-5">
         <div className="pointer-events-auto flex max-w-full gap-1.5 overflow-x-auto rounded-full border border-white/40 bg-white/85 p-1.5 shadow-sm backdrop-blur [scrollbar-width:none]">
           {hall
             ? spots.map((s) => (

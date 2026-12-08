@@ -54,7 +54,7 @@ export function FloatingDock({ whatsappNumber, phone, onChatOpen }: FloatingDock
   ];
 
   return (
-    <div className="fixed bottom-6 end-6 z-40 flex flex-col items-end gap-3 no-print">
+    <div className="fixed bottom-4 end-4 z-40 flex flex-col items-end gap-3 no-print md:end-6 lg:bottom-6 max-lg:[body:has(.mobile-cta)_&]:bottom-[84px]">
       {/* Mobile: FAB expand */}
       <div className="md:hidden">
         <AnimatePresence>
@@ -97,7 +97,7 @@ export function FloatingDock({ whatsappNumber, phone, onChatOpen }: FloatingDock
         </AnimatePresence>
         <button
           onClick={() => setExpanded(!expanded)}
-          className="w-14 h-14 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shadow-lg hover:bg-[var(--accent-hover)] transition-colors"
+          className="w-[52px] h-[52px] rounded-full bg-[var(--accent)] text-white flex items-center justify-center shadow-lg hover:bg-[var(--accent-hover)] transition-colors"
           aria-label={expanded ? "Close contact options" : "Open contact options"}
           style={{ boxShadow: "0 8px 30px rgba(235,33,39,.35)" }}
         >

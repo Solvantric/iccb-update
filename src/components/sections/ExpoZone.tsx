@@ -82,16 +82,16 @@ export function ExpoZone({ locale }: ExpoZoneProps) {
             </RevealBlock>
 
             {/* Mini stats */}
-            <RevealGroup className="grid grid-cols-3 gap-4 mb-10">
+            <RevealGroup className="grid grid-cols-3 gap-2 sm:gap-4 mb-10">
               {[
                 { n: "30+", label: t("stats.annual") },
                 { n: "350+", label: t("stats.exhibitors") },
                 { n: "20K+", label: t("stats.perShow") },
               ].map((s) => (
                 <RevealItem key={s.label}>
-                  <div className="border border-[var(--line)] rounded-xl p-4 text-center bg-[var(--bg-soft)]">
-                    <p className="font-display text-3xl text-[var(--ink)] font-normal">{s.n}</p>
-                    <p className="text-[var(--ink-muted)] text-[11px] tracking-[0.1em] uppercase mt-1">{s.label}</p>
+                  <div className="h-full border border-[var(--line)] rounded-xl px-2 py-4 sm:p-4 text-center bg-[var(--bg-soft)]">
+                    <p className="font-display text-[1.6rem] sm:text-3xl text-[var(--ink)] font-normal">{s.n}</p>
+                    <p className="text-[var(--ink-muted)] text-[10.5px] sm:text-[11px] tracking-[0.04em] sm:tracking-[0.1em] uppercase mt-1 [overflow-wrap:anywhere]">{s.label}</p>
                   </div>
                 </RevealItem>
               ))}

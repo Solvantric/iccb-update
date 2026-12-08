@@ -112,7 +112,7 @@ export function ServicesHero({ services, locale }: { services: Service[]; locale
       <div className="absolute inset-x-0 bottom-0">
         <div className="container-site pb-6">
           <motion.div
-            className="grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3"
+            className="-mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1 pt-1.5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:gap-3 md:overflow-visible md:px-0 md:pt-0"
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.5 } } }}
@@ -124,7 +124,7 @@ export function ServicesHero({ services, locale }: { services: Service[]; locale
             {services.map((sv, k) => {
               const on = active === k;
               return (
-                <motion.div key={sv.id} variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}>
+                <motion.div key={sv.id} className="w-auto flex-shrink-0 snap-start md:w-auto" variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}>
                   <Link
                     href={`/services/${sv.slug}`}
                     locale={locale}
@@ -139,7 +139,7 @@ export function ServicesHero({ services, locale }: { services: Service[]; locale
                     <span className={`grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg transition-colors ${on ? "bg-[var(--accent)] text-white" : "bg-white/15 text-white"}`}>
                       <ServiceIcon name={sv.icon} size={18} weight="duotone" />
                     </span>
-                    <span className="min-w-0 truncate text-[12px] font-semibold md:text-[13px]">{sv.name.en.replace(" & Trade Fair Support", "")}</span>
+                    <span className="min-w-0 whitespace-nowrap text-[12.5px] font-semibold md:truncate md:text-[13px]">{sv.name.en.replace(" & Trade Fair Support", "")}</span>
                     {on && hover === null && !reduced && (
                       <motion.span
                         key={i}
