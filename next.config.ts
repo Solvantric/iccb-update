@@ -43,6 +43,12 @@ const nextConfig: NextConfig = {
     qualities: [75, 90],
   },
   experimental: {
+    // Every public page lives under /[locale] and reads the locale from `params`, which the dev-only
+    // "instant navigation" check flags on every route. Validate only segments that opt in with
+    // `export const instant = true` (no effect on production builds).
+    instantInsights: {
+      validationLevel: "manual-warning",
+    },
     optimizePackageImports: [
       "@phosphor-icons/react",
       "framer-motion",

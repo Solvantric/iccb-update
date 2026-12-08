@@ -39,6 +39,7 @@ const NAV_LINKS = [
   },
   { href: "/expo-zone", labelKey: "expoZone" },
   { href: "/contact",   labelKey: "contact" },
+  { href: "/explore",   labelKey: "explore" },
 ] as const;
 
 interface HeaderProps {
